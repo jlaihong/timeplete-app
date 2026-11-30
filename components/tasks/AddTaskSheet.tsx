@@ -140,12 +140,16 @@ export function AddTaskSheet({
   const upsertTask = useTaskUpsertMutation();
   const sheet = usePhoneSheet();
 
-  /** Day the task is scheduled on; `null` = no date. */
+  /**
+   * Day the task is scheduled on; `null` = no date. Only a caller that
+   * passes `day` (the home screen's day sections) gets a date by default —
+   * adding from a list leaves the task unscheduled.
+   */
   const today = todayYYYYMMDD();
   const tomorrow = addDays(today, 1);
-  const [taskDay, setTaskDay] = useState<string | null>(day ?? today);
+  const [taskDay, setTaskDay] = useState<string | null>(day ?? null);
   useEffect(() => {
-    setTaskDay(day ?? todayYYYYMMDD());
+    setTaskDay(day ?? null);
   }, [day]);
   const dayChips: ChoiceChip<string | null>[] = [
     { value: today, label: "Today" },
