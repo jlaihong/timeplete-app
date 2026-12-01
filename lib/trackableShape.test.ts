@@ -103,7 +103,11 @@ test("goal status and wording", () => {
   assert.equal(goalStatus("time", atMost, 3601), "over");
   assert.equal(describeGoal("time", atLeast), "At least 3 hours per week");
   assert.equal(describeGoal("days", { ...atMost, amount: 1 }), "At most 1 day per day");
-  assert.equal(formatMeasure("time", 16200), "4.5h");
+  assert.equal(formatMeasure("time", 16200), "4h30m");
+  assert.equal(formatMeasure("time", 46080), "12h48m");
+  assert.equal(formatMeasure("time", 43200), "12h");
+  assert.equal(formatMeasure("time", 3590), "1h");
+  assert.equal(formatMeasure("time", 0), "0h");
   assert.equal(formatMeasure("time", 2700), "45m");
   assert.equal(formatMeasure("count", 3), "3");
 });

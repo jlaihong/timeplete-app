@@ -326,12 +326,15 @@ export function goalStatus(
   return value > target ? "over" : "onTrack";
 }
 
-/** "4.5h", "45m", "3", "7.2": a value as it is shown. */
+/** "4h30m", "12h", "45m", "3", "7.2": a value as it is shown. */
 export function formatMeasure(measure: TrackableMeasure, value: number): string {
   if (measure === "time") {
-    if (value > 0 && value < 3600) return `${Math.round(value / 60)}m`;
-    const h = Math.round((value / 3600) * 10) / 10;
-    return `${String(h).replace(/\.0$/, "")}h`;
+    const minutes = Math.round(Math.abs(value) / 60);
+    const sign = value < 0 && minutes > 0 ? "-" : "";
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    if (h === 0) return minutes === 0 && value <= 0 ? "0h" : `${sign}${m}m`;
+    return m === 0 ? `${sign}${h}h` : `${sign}${h}h${m}m`;
   }
   const r = Math.round(value * 10) / 10;
   return String(r).replace(/\.0$/, "");
